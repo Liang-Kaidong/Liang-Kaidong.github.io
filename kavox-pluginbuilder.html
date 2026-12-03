@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="KAVOX PluginBuilder：从 Qt Widgets 控件源码生成 Qt Designer 插件、Debug/Release 运行库与接入 SDK。">
+  <title>KAVOX PluginBuilder · KAYDON</title>
+  <link rel="icon" type="image/png" href="assets/pages/kavox-pluginbuilder/images/pluginbuilder-logo.png">
+  <link rel="stylesheet" href="css/style.css?v=20261203-1">
+  <link rel="stylesheet" href="assets/pages/kavox-pluginbuilder/styles.css?v=20261203-1">
+</head>
+<body class="kavox-page">
+  <header class="site-header on-light" id="siteHeader">
+    <a class="brand" href="index.html">KAYDON</a>
+    <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav" aria-label="主导航">
+      <a class="nav-link" href="index.html">首页</a>
+      <div class="nav-project">
+        <button class="nav-link project-trigger active" type="button" aria-expanded="false">项目</button>
+        <div class="project-menu">
+          <p>项目目录</p>
+          <a href="mower.html"><span><b>01</b>自主割草机</span><em>完整项目</em></a>
+          <a href="chatcode.html"><span><b>02</b>Chat Code</span><em>完整项目</em></a>
+          <a href="kaydonnas_rockx.html"><span><b>03</b>KaydonNAS RockX</span><em>产品介绍</em></a>
+          <a href="kavox-pluginbuilder.html"><span><b>04</b>KAVOX PluginBuilder</span><em>当前项目</em></a>
+          <a href="works.html"><span><b>05</b>更多项目</span><em>项目档案</em></a>
+        </div>
+      </div>
+      <a class="nav-link" href="photography.html">摄影</a>
+      <a class="nav-link" href="about.html">关于</a>
+      <a class="nav-link" href="contact.html">联系</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="kavox-hero reveal-section">
+      <div class="kavox-hero-mark"><img src="assets/pages/kavox-pluginbuilder/images/pluginbuilder-logo.png" alt="KAVOX PluginBuilder 图标"></div>
+      <p class="section-kicker">PROJECT 04 · QT TOOLING</p>
+      <h1>KAVOX<br><span>PluginBuilder</span></h1>
+      <div class="kavox-hero-copy">
+        <p>让控件源码只负责控件本身。选择一个 Qt Widgets 头文件，插件包装、构建工程、运行库和接入 SDK 由工具一次完成。</p>
+        <div class="kavox-actions">
+          <a href="https://github.com/Liang-Kaidong/KAVOX-PluginBuilder" target="_blank" rel="noopener noreferrer">查看 GitHub 源码</a>
+          <a class="secondary" href="https://github.com/Liang-Kaidong/KAVOX-PluginBuilder/releases/latest" target="_blank" rel="noopener noreferrer">下载最新版本</a>
+        </div>
+      </div>
+      <dl class="kavox-facts">
+        <div><dt>平台</dt><dd>WINDOWS · QT 6</dd></div>
+        <div><dt>工具链</dt><dd>MSVC · MINGW</dd></div>
+        <div><dt>许可</dt><dd>APACHE 2.0</dd></div>
+      </dl>
+    </section>
+
+    <figure data-header-theme="dark" class="kavox-stage">
+      <div><img src="assets/pages/kavox-pluginbuilder/images/pluginbuilder-main.png" alt="KAVOX PluginBuilder 构建插件主界面"></div>
+      <figcaption><span>BUILD WORKSPACE</span><span>Qt 6.12.1 · MSVC</span></figcaption>
+    </figure>
+
+    <section class="kavox-intro reveal-section">
+      <div><p class="section-kicker">01 / KEEP THE WIDGET CLEAN</p><h2>控件归控件，<br>插件归工具。</h2></div>
+      <div><p>Qt Designer 插件通常需要额外的接口类、元数据和构建配置。KAVOX PluginBuilder 把这些重复工作放进生成流程，让现有控件无需混入 Designer 专用代码。</p><p>工具会分析类名、基类、导出宏和实现文件，再根据目标 Qt 套件生成匹配的工程与二进制产物。</p></div>
+    </section>
+
+    <section data-header-theme="dark" class="kavox-output reveal-section">
+      <div class="kavox-section-head"><p class="section-kicker">02 / ONE BUILD, COMPLETE OUTPUT</p><h2>一次构建，<br>交付不止一个 DLL。</h2></div>
+      <div class="kavox-output-grid">
+        <article><span>DESIGNER</span><strong>xxx_designerplugin.dll</strong><p>供 Qt Designer 或 Qt Creator 设计器加载，保持与目标套件一致。</p></article>
+        <article><span>RELEASE</span><strong>xxx.dll</strong><p>普通 Qt 项目的 Release 运行库，不再携带 Designer 依赖。</p></article>
+        <article><span>DEBUG</span><strong>xxxd.dll</strong><p>为 Debug 构建提供独立运行库，避免调试与发布二进制混用。</p></article>
+        <article><span>SDK</span><strong>include · lib · bin</strong><p>连同头文件、导入库、接入模板与构建信息一起整理成 SDK。</p></article>
+      </div>
+    </section>
+
+    <section class="kavox-flow reveal-section">
+      <div class="kavox-section-head"><p class="section-kicker">03 / FROM SOURCE TO DESIGNER</p><h2>从一份头文件，<br>走完插件链路。</h2></div>
+      <ol>
+        <li><span>01</span><strong>选择源码</strong><p>读取控件头文件与实现文件。</p></li>
+        <li><span>02</span><strong>分析接口</strong><p>识别类、基类、导出宏与容器能力。</p></li>
+        <li><span>03</span><strong>生成工程</strong><p>创建插件包装、版本资源和 qmake 工程。</p></li>
+        <li><span>04</span><strong>构建交付</strong><p>编译、安装插件并输出完整 SDK。</p></li>
+      </ol>
+    </section>
+
+    <section class="kavox-capabilities reveal-section">
+      <div class="kavox-section-head"><p class="section-kicker">04 / BUILT FOR REAL TOOLCHAINS</p><h2>套件不同，<br>流程仍然清楚。</h2><p>围绕 Qt 桌面开发中真正容易出错的环节组织构建、安装和管理。</p></div>
+      <div class="kavox-capability-grid">
+        <article><span>A</span><h3>套件扫描</h3><p>自动识别 Qt 6 的 MSVC 与 MinGW 套件，并匹配构建工具。</p></article>
+        <article><span>B</span><h3>容器扩展</h3><p>识别常见页面增删与切换接口，生成 Designer 容器支持。</p></article>
+        <article><span>C</span><h3>插件管理</h3><p>安装、导入、查看和清理不同 Designer 目录中的插件。</p></article>
+        <article><span>D</span><h3>版本与签名</h3><p>写入 Windows 版本资源，并可调用 signtool 完成数字签名。</p></article>
+        <article><span>E</span><h3>命令行模式</h3><p>提供无界面构建入口，适合脚本、测试和自动化流程。</p></article>
+        <article><span>F</span><h3>构建可追溯</h3><p>日志、build_info 与接入模板保留套件和产物信息。</p></article>
+      </div>
+    </section>
+
+    <section data-header-theme="dark" class="kavox-compatibility reveal-section">
+      <div><p class="section-kicker">05 / BINARY COMPATIBILITY</p><h2>版本、编译器、架构，<br>缺一不可。</h2></div>
+      <div><p>Designer 插件是原生 C++ 二进制。目标 Designer、控件运行库与使用方项目必须采用兼容的 Qt 版本、编译器和处理器架构。</p><ul><li>Qt 6 only</li><li>MSVC 与 MinGW 产物不可混用</li><li>Designer 插件固定使用 Release 构建</li></ul></div>
+    </section>
+
+    <section class="kavox-closing reveal-section">
+      <img src="assets/pages/kavox-pluginbuilder/images/pluginbuilder-logo.png" alt="" aria-hidden="true">
+      <div><p class="section-kicker">06 / OPEN SOURCE</p><h2>少写一层包装，<br>多专注一点控件。</h2><p>KAVOX PluginBuilder 由 Kaydon 开发，以 Apache License 2.0 开源。</p><div class="kavox-actions"><a href="https://github.com/Liang-Kaidong/KAVOX-PluginBuilder" target="_blank" rel="noopener noreferrer">进入项目仓库</a><a class="secondary" href="index.html">返回首页</a></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-identity"><a class="footer-brand" href="index.html">KAYDON</a><nav class="footer-links" aria-label="外部平台"><a href="https://github.com/Liang-Kaidong/" target="_blank" rel="noopener noreferrer">GITHUB</a><a href="https://blog.csdn.net/2401_88324294?spm=1000.2115.3001.5343" target="_blank" rel="noopener noreferrer">CSDN</a></nav></div><p>KAVOX PLUGINBUILDER · 2026</p><p>© 2026 KAYDON. ALL RIGHTS RESERVED.</p></footer>
+  <script src="js/main.js?v=20261203-1"></script>
+</body>
+</html>

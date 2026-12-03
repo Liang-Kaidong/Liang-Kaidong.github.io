@@ -14,12 +14,12 @@ function closeNavigation() {
 function updateHeaderTheme() {
   const overVideo = Boolean(hero && window.scrollY < hero.offsetHeight - header.offsetHeight);
   const probeY = header.offsetHeight / 2;
-  const sections = [...document.querySelectorAll("main > section, footer")];
+  const sections = [...document.querySelectorAll("main > section, main > figure, footer")];
   const current = sections.find((section) => {
     const rect = section.getBoundingClientRect();
     return rect.top <= probeY && rect.bottom > probeY;
   });
-  const darkBackground = current?.matches(".hero,.platform-section,.chip-detail,.control-section,.feature-dark,.site-footer");
+  const darkBackground = current?.matches(".hero,.site-footer") || current?.dataset.headerTheme === "dark";
   const onLight = !overVideo && !darkBackground;
   header.classList.toggle("over-video", overVideo);
   header.classList.toggle("on-light", onLight);
@@ -66,9 +66,6 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll(".reveal-section").forEach((section) => revealObserver.observe(section));
 
-document.querySelectorAll(".mower-page main section:not(.mower-hero) .section-kicker").forEach((label, index) => {
-  label.textContent = label.textContent.replace(/^\d+(?=\s*\/)/, String(index + 1).padStart(2, "0"));
-});
 
 const footer = document.querySelector(".site-footer");
 const footerText = footer?.querySelectorAll("p");
